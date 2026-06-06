@@ -1,0 +1,96 @@
+<!-- <button (click)="getAllproducts()"> get all products</button>
+<div *ngFor="let result of results">
+<p>{{result.id}}-{{result.title}}-{{result.category}}<-{{result.description}}-{{result.image}}
+</p>
+</div> -->
+
+<!-- <button (click)="getStocks('MSFT')">Get Price</button>
+
+<div *ngIf="stockResults && stockResults['Global Quote']">
+  <p>Symbol: {{ stockResults['Global Quote']['01. symbol'] }}</p>
+  <p>Price: {
+    { stockResults['Global Quote']['05. price'] }}</p>
+</div> -->
+<!-- 
+
+<button (click)="getAllProducts()">get all products</button>
+<div *ngFor="let result of results">
+    <p>ID: {{result.id}}-{{result.description}}</p>
+</div>
+
+
+
+ <hr/>
+ 
+<button (click)="getProductById(1)">get product by id</button>
+<br/>
+{{results.id}}-{{results.description}}<hr/> -->
+
+<!-- <button (click)="addProduct({id:0, title: 'New Shirt', price: 250, description:'abcd',category: 'clothing',image:null})">
+  Add Product
+</button>
+<hr/>
+<button (click)="deleteProduct(1)">Delete Product</button>
+<hr/>
+<button (click)="patchProduct(1,{id:1, price: 25})">Edit product</button>
+<hr/>
+<button (click)="updateProduct(1,{id:1, title: 'New Mens Shirt', price: 125, description:'1234',category: 'clothing',image:null})">Replace product</button> --> -->
+
+
+<button (click)="getAllProducts()">get all products</button>
+<div *ngIf="products.length > 0; else noProducts">
+<div *ngFor="let product of products">
+    <p>{{product.id}}-{{product.description}}-{{product.manufacturingYear}}-{{product.in_stock}}</p>
+</div>
+</div>
+<ng-template #noProducts>
+  <p>Product not found</p>
+</ng-template>
+<hr/>
+
+Enter Product ID <input type="text" #prodId/>
+<br/>
+<button (click)="getProductById(+prodId.value)">get product by id</button>
+<br/>
+<div *ngIf="product!=null; else noProducts">
+    <p>{{product.id}}-{{product.description}}-{{product.manufacturingYear}}-{{product.in_stock}}</p>
+</div>
+<ng-template #noProduct>
+  <p>Product not found</p>
+</ng-template>
+
+<hr/>
+Enter Product ID <input type="text" #prodIdToAdd [value]=""/>
+<br/>
+Enter description <input type="text" #prodDescToAdd/>
+<br/>
+Enter manufacturing year <input type="text" #prodManYearToAdd/>
+<br/>
+Enter in stock <select #prodInStockToAdd><option>Yes</option><option>No</option></select>
+<br/>
+<button (click)="addProduct({id:+prodIdToAdd.value, description: prodDescToAdd.value , manufacturingYear:prodManYearToAdd.value, in_stock:prodInStockToAdd.value})">
+  Add Product
+</button>
+<hr/>
+
+Enter Product ID <input type="text" #prodIdToDelete/>
+<br/>
+<button (click)="deleteProduct(+prodIdToDelete.value)">Delete Product</button>
+<hr/>
+Enter Product ID <input type="text" #prodIdToPatch/>
+<br/>
+Enter description <input type="text" #prodDescToPatch/>
+<br/>
+<button (click)="patchProduct(+prodIdToPatch.value,prodDescToPatch.value)">Edit product</button>
+<hr/>
+Enter Product ID <input type="text" #prodIdToPut/>
+<br/>
+Enter description <input type="text" #prodDescToPut/>
+<br/>
+Enter manufacturing year <input type="text" #prodManYearToPut/>
+<br/>
+Enter in stock <select #prodInStockToPut name="prodInStockToPut"><option>Yes</option><option>No</option></select>
+<br/>
+
+<button (click)="updateProduct({id:+prodIdToPut.value, description: prodDescToPut.value, manufacturingYear:prodManYearToPut.value,in_stock: prodInStockToPut.value})">Replace product</button>
+    

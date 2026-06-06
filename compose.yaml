@@ -1,0 +1,13 @@
+services:
+
+  web:
+    build: ./angulardocker
+    ports:
+      - "5000:5000"
+
+  fronted:
+    build: ./dockertest
+    ports:
+      - "4200:4200"
+    depends_on:
+      - web
